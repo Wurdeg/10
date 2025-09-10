@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 признаков, что ваша женственность спит</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap');
+
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at center, #1a1a2e, #0f0f1f 80%);
+      min-height:100vh;
+      color:#eee;
+      line-height:1.6;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Заголовок */
+    .header {
+      text-align:center;
+      padding:40px 20px;
+    }
+    .title {
+      font-family:'Playfair Display',serif;
+      font-size:2.8rem;
+      font-weight:700;
+      color:#f9d371;
+      text-shadow:0 0 15px rgba(249,211,113,0.7);
+      margin-bottom:20px;
+    }
+    .subtitle {
+      font-size:1.2rem;
+      color:#aaa;
+    }
+
+    /* Карточки чеклиста */
+    .checklist-card {
+      background:rgba(30,30,50,0.9);
+      border:2px solid rgba(249,211,113,0.3);
+      border-radius:20px;
+      padding:30px;
+      margin-bottom:30px;
+      box-shadow:0 0 25px rgba(249,211,113,0.2);
+    }
+    .checklist-item {
+      display:flex;
+      align-items:flex-start;
+      padding:15px 0;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      cursor:pointer;
+      transition:all .3s ease;
+    }
+    .checklist-item:hover {
+      background:rgba(249,211,113,0.05);
+      border-radius:12px;
+      transform:translateX(5px);
+    }
+    .checklist-item:last-child{border-bottom:none;}
+
+    /* Чекбокс-ключ */
+    .checkbox-wrapper {
+      margin-right:20px;
+      margin-top:5px;
+    }
+    .custom-checkbox {
+      width:28px;height:28px;
+      border:2px solid #f9d371;
+      border-radius:6px;
+      position:relative;
+      transition:.3s;
+      background:rgba(0,0,0,0.3);
+    }
+    .custom-checkbox.checked {
+      background: radial-gradient(circle at center, #f9d371, #f39c12);
+      box-shadow:0 0 15px #f9d371;
+      border-color:#f39c12;
+    }
+    .custom-checkbox.checked::after {
+      content:'🔑';
+      position:absolute;
+      top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      font-size:16px;
+    }
+
+    /* Текст внутри элементов */
+    .item-number {
+      font-size:1.5rem;
+      font-family:'Playfair Display',serif;
+      color:#f9d371;
+      margin-bottom:5px;
+      display:block;
+    }
+    .item-title {
+      font-weight:600;
+      font-size:1.2rem;
+      color:#fff;
+      margin-bottom:5px;
+    }
+    .item-description {
+      font-size:0.95rem;
+      color:#bbb;
+    }
+
+    /* Прогресс */
+    .progress-section {
+      text-align:center;
+      padding:30px;
+      margin-bottom:30px;
+      background:rgba(30,30,50,0.9);
+      border-radius:20px;
+      border:2px solid rgba(255,255,255,0.2);
+      box-shadow:0 0 25px rgba(0,0,0,0.5);
+    }
+    .progress-title {
+      font-family:'Playfair Display',serif;
+      font-size:1.5rem;
+      margin-bottom:15px;
+      color:#f9d371;
+    }
+    .progress-bar {
+      width:100%;
+      height:20px;
+      background:#333;
+      border-radius:10px;
+      overflow:hidden;
+      margin-bottom:15px;
+      border:1px solid #555;
+    }
+    .progress-fill {
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#6a11cb,#2575fc);
+      transition:width .5s ease;
+      border-radius:10px;
+    }
+    .progress-text {
+      color:#f9d371;
+      font-weight:600;
+    }
+
+    /* Telegram */
+    .telegram-section {
+      text-align:center;
+      margin-top:40px;
+      padding:40px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#4facfe,#00f2fe);
+      box-shadow:0 0 30px rgba(0,242,254,0.4);
+    }
+    .telegram-title {
+      font-size:1.8rem;
+      font-family:'Playfair Display',serif;
+      color:#fff;
+      margin-bottom:15px;
+    }
+    .telegram-subtitle {
+      font-size:1.1rem;
+      color:#e0f7ff;
+      margin-bottom:25px;
+    }
+    .telegram-btn {
+      display:inline-block;
+      padding:15px 35px;
+      background:#fff;
+      color:#0088cc;
+      font-weight:700;
+      border-radius:40px;
+      text-decoration:none;
+      box-shadow:0 0 20px rgba(255,255,255,0.5);
+      transition:.3s;
+    }
+    .telegram-btn:hover {
+      background:#f0f8ff;
+      transform:scale(1.05);
+      box-shadow:0 0 25px rgba(255,255,255,0.7);
+    }
+
+    /* Мистические частицы */
+    .particles {
+      position:fixed;
+      top:0;left:0;
+      width:100%;height:100%;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .particle {
+      position:absolute;
+      width:8px;height:8px;
+      background:rgba(249,211,113,0.6);
+      border-radius:50%;
+      animation: floatUp 15s linear infinite;
+    }
+    @keyframes floatUp {
+      from {transform:translateY(100vh) scale(0.5);}
+      to {transform:translateY(-10vh) scale(1);}
+    }
+
+    @media(max-width:768px){
+      .title{font-size:2rem;}
+      .checklist-card{padding:20px;}
+      .item-title{font-size:1rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="particles"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1 class="title">10 признаков, что ваша женственность спит</h1>
+      <p class="subtitle">Проверьте себя и откройте путь к пробуждению 💫</p>
+    </div>
+
+    <div class="progress-section">
+      <h3 class="progress-title">Ваш прогресс</h3>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 из 10 признаков отмечено</div>
+    </div>
+
+    <div class="checklist-card" id="checklist"></div>
+
+    <div class="telegram-section">
+      <h3 class="telegram-title">Готовы пробудить свою женственность?</h3>
+      <p class="telegram-subtitle">Получите персональную поддержку и рекомендации</p>
+      <a href="https://t.me/Formevg?text=Вероника%20привет)%20Прошла%20чек%20лист%20«Женственность%20спит»" class="telegram-btn" target="_blank">🔮 Написать в Telegram</a>    </div>
+  </div>
+
+  <script>
+    const items = [
+      ["Вы часто устаете без видимых причин","Даже после сна или отдыха энергия быстро уходит."],
+      ["Вам сложно сказать «нет»","Берёте на себя больше, чем можете, жертвуя собой."],
+      ["Одежда и внешний вид перестали радовать","Чаще выбираете удобство, чем красоту и стиль."],
+      ["В отношениях не хватает тепла и близости","Сложно делиться чувствами или получать внимание."],
+      ["Жизнь идёт «на автомате»","Дни похожи друг на друга, нет вдохновения."],
+      ["Вы часто сравниваете себя с другими","Чужие успехи вызывают зависть или недостойность."],
+      ["Вы перестали чувствовать притяжение","Не ощущаете себя желанной и привлекательной."],
+      ["Эмоции берут верх","Часто реагируете раздражением или обидой."],
+      ["Тело даёт сигналы","Хроническая усталость, лишний вес или напряжение."],
+      ["Нет времени «для себя»","Заботитесь обо всех, но забываете о себе."]
+    ];
+
+    const checklist = document.getElementById("checklist");
+    items.forEach((el,i)=>{
+      const div=document.createElement("div");
+      div.className="checklist-item";
+      div.innerHTML=`
+        <div class="checkbox-wrapper"><div class="custom-checkbox"></div></div>
+        <div class="item-content">
+          <span class="item-number">${i+1}.</span>
+          <div class="item-title">${el[0]}</div>
+          <div class="item-description">${el[1]}</div>
+        </div>`;
+      div.addEventListener("click",()=>toggleCheckbox(div));
+      checklist.appendChild(div);
+    });
+
+    let checkedCount=0;
+    const totalItems=items.length;
+
+    function toggleCheckbox(item){
+      const cb=item.querySelector(".custom-checkbox");
+      const isChecked=cb.classList.contains("checked");
+      if(isChecked){cb.classList.remove("checked");checkedCount--;}
+      else{cb.classList.add("checked");checkedCount++;}
+      updateProgress();
+    }
+
+    function updateProgress(){
+      const fill=document.getElementById("progressFill");
+      const text=document.getElementById("progressText");
+      const percent=(checkedCount/totalItems)*100;
+      fill.style.width=percent+"%";
+      text.textContent=`${checkedCount} из ${totalItems} признаков отмечено`;
+    }
+
+    // частицы
+    function createParticles(){
+      const container=document.querySelector(".particles");
+      for(let i=0;i<30;i++){
+        const p=document.createElement("div");
+        p.className="particle";
+        p.style.left=Math.random()*100+"%";
+        p.style.animationDelay=Math.random()*15+"s";
+        p.style.animationDuration=10+Math.random()*20+"s";
+        container.appendChild(p);
+      }
+    }
+    document.addEventListener("DOMContentLoaded",()=>{createParticles();});
+  </script>
+</body>
+</html>
