@@ -47,7 +47,7 @@ def result(new_dict: dict):
         elif 4 <= new_dict[i] <= 5:
             level = "высокий"
         else:
-            level = "не определён"
+            level = "низкий"
         text += f"• {group[i]} — {level}\n"
     return text.strip()
 
