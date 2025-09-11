@@ -1,12 +1,19 @@
 import json
 
 def handle(data):
-    #Дикт, где сколько баллов А
-    new_dict = {}
-    
-    for i in data:
-        new_dict[i] = data[i].count("А")
+    # В SaleBot данные приходят в JSON-строке → парсим
+    if isinstance(data, str):
+        data = json.loads(data)
 
+    # Считаем количество "А" в каждом ответе
+    new_dict = {}
+    for i in data:
+        try:
+            key = int(i)  # ключи из SaleBot приходят строками → приводим к int
+            new_dict[key] = data[i].count("А")
+        except Exception:
+            new_dict[i] = data[i].count("А")
+            
     # Результаты
     res = result(new_dict=new_dict)
 
