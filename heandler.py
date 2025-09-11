@@ -24,6 +24,7 @@ def handle(data):
     text = f"""
 👉 Результаты:
 {res}
+
 👉 Рекомендации:
 {strong_text}
 
@@ -56,7 +57,7 @@ def strong(new_dict):
     max_keys = [k for k, v in new_dict.items() if v == max_value]
     text = "Твои сильные стороны:"
     for i in max_keys:
-        text += f"\n{group[i]}"
+        text += f"\n• {group[i]}"
     return text
 
 
@@ -65,7 +66,7 @@ def weak(new_dict):
     min_keys = [k for k, v in new_dict.items() if v == min_value]
     text = "Зона роста:"
     for i in min_keys:
-        text += f"\n{group[i]}"
+        text += f"\n• {group[i]}"
     return text
 
 
